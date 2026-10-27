@@ -42,15 +42,6 @@ document.addEventListener("DOMContentLoaded", () => {
     fadeEls.forEach((el) => observer.observe(el));
   }
 
-  // --- Active nav highlight ---
-  const currentPage = location.pathname.split("/").pop() || "index.html";
-  document.querySelectorAll(".global-nav a").forEach((link) => {
-    const href = link.getAttribute("href");
-    if (href === currentPage) {
-      link.classList.add("active");
-    }
-  });
-
   // --- Email address ---
   // Built at runtime so the address never appears as a literal string in the
   // served HTML. This stops the simple crawlers that scrape pages for
