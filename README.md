@@ -1,7 +1,4 @@
-# Naparan Portfolio
-
-[Astro](https://astro.build) で作ったポートフォリオサイト。
-`main` に push すると GitHub Actions がビルドして GitHub Pages に公開する。
+# Naparan Portfolio 使い方(自分用)
 
 公開先: https://naparan.github.io/portfolio/
 
