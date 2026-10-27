@@ -1,0 +1,69 @@
+---
+import "../styles/global.css";
+import { withBase } from "../lib/url";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = "なぱらん/Naparan の制作物とプロフィールをまとめたポートフォリオサイトです。" } = Astro.props;
+const pageTitle = title ? `${title} | ポートフォリオ` : "ポートフォリオ";
+
+const navItems = [
+  { href: "/", label: "トップ" },
+  { href: "/profile/", label: "プロフィール" },
+  { href: "/works/", label: "作品" },
+];
+const current = Astro.url.pathname.replace(/\/?$/, "/");
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="site-logo"><a href={withBase("/")}>Portfolio</a></div>
+        <button class="hamburger" aria-label="メニュー" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="global-nav">
+          <ul>
+            {
+              navItems.map(({ href, label }) => {
+                const url = withBase(href);
+                const active = current === url.replace(/\/?$/, "/");
+                return (
+                  <li>
+                    <a href={url} class:list={{ active }} aria-current={active ? "page" : undefined}>
+                      {label}
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <slot />
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p>&copy; 2026 Naparan. All rights reserved.</p>
+    </footer>
+
+    <script>
+      import "../scripts/main.js";
+    </script>
+  </body>
+</html>

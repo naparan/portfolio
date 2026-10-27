@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import { withBase } from "../lib/url";
+---
+
+<Base>
+  <!-- Hero -->
+  <section class="hero fade-in">
+    <h1>Naparan</h1>
+    <p>これまでの制作物やプロフィールをまとめたサイトです。ぜひご覧ください。</p>
+    <div class="hero-buttons">
+      <a href={withBase("/profile/")} class="btn btn-primary">プロフィールを見る</a>
+      <a href={withBase("/works/")} class="btn btn-secondary">作品を見る</a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="feature-grid">
+      <div class="feature-card fade-in">
+        <div class="feature-icon">&#128187;</div>
+        <h3>プログラム</h3>
+        <p>Web アプリやツールなど、プログラミングで制作した作品を掲載しています。</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">&#127912;</div>
+        <h3>CG</h3>
+        <p>3D・2D の CG 作品を掲載しています。</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">&#128221;</div>
+        <h3>その他</h3>
+        <p>上記に分類されないさまざまな制作物を掲載しています。</p>
+      </div>
+    </div>
+  </section>
+</Base>

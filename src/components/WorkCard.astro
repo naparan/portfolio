@@ -1,0 +1,79 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import { Image, getImage } from "astro:assets";
+import { withBase } from "../lib/url";
+
+interface Props {
+  work: CollectionEntry<"works">;
+}
+
+const categoryLabels = { program: "プログラム", cg: "CG", other: "その他" } as const;
+
+const { work } = Astro.props;
+const { title, category, thumbnail, thumbnailAlt, link, badge, videos, wide } = work.data;
+const { Content } = await render(work);
+
+const videoItems = await Promise.all(
+  videos.map(async (video) => ({
+    src: withBase(video.src),
+    // 動画ごとのポスターが無ければサムネイル画像で代用する
+    poster: video.poster ?? thumbnail
+      ? (await getImage({ src: (video.poster ?? thumbnail)!, width: 960 })).src
+      : undefined,
+    caption: video.caption,
+  })),
+);
+const isCompare = videoItems.length >= 2;
+const isVideoLink = link ? /youtube\.com|youtu\.be|nicovideo\.jp|vimeo\.com/.test(link) : false;
+---
+
+<div class:list={["card", "fade-in", { "card--wide": wide }]} data-category={category}>
+  {
+    isCompare ? (
+      <div class="card-thumb card-thumb--compare" data-sync-group={work.id}>
+        {videoItems.map((video) => (
+          <figure class="compare-pane">
+            <video src={video.src} poster={video.poster} controls preload="none" playsinline loop />
+            {video.caption && <figcaption>{video.caption}</figcaption>}
+          </figure>
+        ))}
+        {badge && <span class="media-badge">{badge}</span>}
+      </div>
+    ) : videoItems.length === 1 ? (
+      <div class="card-thumb">
+        <video
+          src={videoItems[0].src}
+          poster={videoItems[0].poster}
+          controls
+          preload="none"
+          playsinline
+          aria-label={videoItems[0].caption ?? title}
+        />
+        {badge && <span class="media-badge">{badge}</span>}
+      </div>
+    ) : link ? (
+      <a
+        class="card-thumb thumb-link"
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${title}を開く`}
+      >
+        {thumbnail && <Image src={thumbnail} alt="" width={960} />}
+        {isVideoLink && <span class="play-badge" aria-hidden="true">▶</span>}
+        {badge && <span class="media-badge">{badge}</span>}
+      </a>
+    ) : (
+      <div class="card-thumb">
+        {thumbnail ? <Image src={thumbnail} alt={thumbnailAlt} width={960} /> : <span>No Image</span>}
+        {badge && <span class="media-badge">{badge}</span>}
+      </div>
+    )
+  }
+  <div class="card-body">
+    <span class="card-tag">{categoryLabels[category]}</span>
+    <h3>{title}</h3>
+    <Content />
+  </div>
+</div>

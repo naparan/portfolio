@@ -1,0 +1,108 @@
+# Pages CMS (https://app.pagescms.org) の設定。
+# PC やスマホのブラウザから作品を追加・編集すると、このリポジトリに直接コミットされ、
+# GitHub Actions が自動でサイトを再ビルドする。
+# 項目を変えるときは src/content.config.ts の schema も合わせて直すこと。
+
+media:
+  - name: images
+    label: 画像
+    input: src/assets/works
+    # 作品の Markdown (src/content/works/*.md) から見た相対パスで書き込む。
+    # Astro がこのパスを辿って画像を最適化する。
+    output: ../../assets/works
+    extensions: [jpg, jpeg, png, webp, gif, avif]
+    rename: random
+  - name: videos
+    label: 動画
+    input: public/media/works
+    output: /media/works
+    extensions: [mp4, webm, mov]
+    rename: random
+
+content:
+  - name: works
+    label: 作品
+    type: collection
+    path: src/content/works
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    view:
+      fields: [title, category, date]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: タイトル
+        type: string
+        required: true
+      - name: category
+        label: カテゴリー
+        type: select
+        required: true
+        default: cg
+        options:
+          values:
+            - { value: program, label: プログラム }
+            - { value: cg, label: CG }
+            - { value: other, label: その他 }
+      - name: date
+        label: 制作日
+        type: date
+        required: true
+      - name: thumbnail
+        label: サムネイル画像
+        description: カードに表示する画像。動画を載せる場合は空でよい。
+        type: image
+        options:
+          media: images
+      - name: thumbnailAlt
+        label: 画像の説明 (alt)
+        description: 画像が見えない人向けの説明文。
+        type: string
+      - name: link
+        label: リンク
+        description: サムネイルを押したときの飛び先 (YouTube など)。YouTube のリンクだと再生ボタンが付く。
+        type: string
+      - name: badge
+        label: バッジ
+        description: 'サムネイル右上の小さなラベル。例: "YouTube 2:27"'
+        type: string
+      - name: videos
+        label: 動画
+        description: 2 本以上入れると横に並べて同時再生する比較表示になる。
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: 動画ファイル
+            type: file
+            required: true
+            options:
+              media: videos
+          - name: poster
+            label: 再生前に表示する画像
+            type: image
+            options:
+              media: images
+          - name: caption
+            label: キャプション
+            type: string
+      - name: wide
+        label: 横長カードにする
+        type: boolean
+        default: false
+      - name: order
+        label: 並び順
+        description: 同じ制作日の作品の並び順。小さいほど前。
+        type: number
+        default: 0
+      - name: draft
+        label: 下書き (サイトに表示しない)
+        type: boolean
+        default: false
+      - name: body
+        label: 説明文
+        type: rich-text
