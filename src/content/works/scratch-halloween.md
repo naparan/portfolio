@@ -9,4 +9,4 @@ link: https://scratch.mit.edu/projects/1206993999
 badge: 今すぐ遊ぶ
 ---
 
-Scratch で作ったハロウィンのゲーム。プログラミングスクールで展示されました。
+Scratch で作ったハロウィンのゲーム。勤務先のプログラミングスクールで展示しました。
