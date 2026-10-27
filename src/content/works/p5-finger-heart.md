@@ -2,6 +2,7 @@
 title: 疑似Vtuber
 category: program
 date: 2026-10-27
+thumbnail: ../../assets/works/mvql7e2r-7j3fepa0.png
 link: https://editor.p5js.org/napa/sketches/7AgIuIcF0
 badge: p5.js
 wide: false
