@@ -9,18 +9,23 @@ interface Props {
 }
 
 const categoryLabels = { program: "プログラム", cg: "CG", other: "その他" } as const;
+const categoryIcons = { program: "💻", cg: "🎨", other: "📝" } as const;
 
 const { work } = Astro.props;
 const { title, category, thumbnail, thumbnailAlt, link, badge, videos, wide } = work.data;
 const { Content } = await render(work);
 
+async function posterUrl(src: typeof thumbnail) {
+  if (!src) return undefined;
+  if (typeof src === "string") return src;
+  return (await getImage({ src, width: 960 })).src;
+}
+
 const videoItems = await Promise.all(
   videos.map(async (video) => ({
     src: withBase(video.src),
     // 動画ごとのポスターが無ければサムネイル画像で代用する
-    poster: video.poster ?? thumbnail
-      ? (await getImage({ src: (video.poster ?? thumbnail)!, width: 960 })).src
-      : undefined,
+    poster: await posterUrl(video.poster ?? thumbnail),
     caption: video.caption,
   })),
 );
@@ -60,13 +65,29 @@ const isVideoLink = link ? /youtube\.com|youtu\.be|nicovideo\.jp|vimeo\.com/.tes
         rel="noopener noreferrer"
         aria-label={`${title}を開く`}
       >
-        {thumbnail && <Image src={thumbnail} alt="" width={960} />}
+        {thumbnail ? (
+          typeof thumbnail === "string" ? (
+            <img src={thumbnail} alt="" loading="lazy" decoding="async" />
+          ) : (
+            <Image src={thumbnail} alt="" width={960} />
+          )
+        ) : (
+          <span class="thumb-placeholder" aria-hidden="true">{categoryIcons[category]}</span>
+        )}
         {isVideoLink && <span class="play-badge" aria-hidden="true">▶</span>}
         {badge && <span class="media-badge">{badge}</span>}
       </a>
     ) : (
       <div class="card-thumb">
-        {thumbnail ? <Image src={thumbnail} alt={thumbnailAlt} width={960} /> : <span>No Image</span>}
+        {thumbnail ? (
+          typeof thumbnail === "string" ? (
+            <img src={thumbnail} alt={thumbnailAlt} loading="lazy" decoding="async" />
+          ) : (
+            <Image src={thumbnail} alt={thumbnailAlt} width={960} />
+          )
+        ) : (
+          <span class="thumb-placeholder" aria-hidden="true">{categoryIcons[category]}</span>
+        )}
         {badge && <span class="media-badge">{badge}</span>}
       </div>
     )

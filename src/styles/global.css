@@ -282,6 +282,13 @@ img {
   background: #0e0e10;
 }
 
+/* サムネイル画像の無い作品 */
+.thumb-placeholder {
+  margin: auto;
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
 /* --- Media (video cards) --- */
 .media-badge {
   position: absolute;
@@ -301,7 +308,7 @@ img {
 
 /* Thumbnail that opens the video on YouTube instead of playing inline */
 .thumb-link {
-  display: block;
+  display: flex;
   cursor: pointer;
 }
 

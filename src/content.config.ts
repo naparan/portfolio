@@ -17,7 +17,8 @@ const works = defineCollection({
       date: z.coerce.date(),
       // 同じ日付の作品の並び順。小さいほど前。
       order: blank(z.number().default(0)),
-      thumbnail: blank(image().optional()),
+      // 手元の画像のパス、または外部の画像 URL（Scratch のサムネイルなど。外部 URL は最適化されない）
+      thumbnail: blank(z.union([z.url(), image()]).optional()),
       thumbnailAlt: blank(z.string().default("")),
       // サムネイルをクリックしたときの飛び先（YouTube など）
       link: blank(z.url().optional()),
