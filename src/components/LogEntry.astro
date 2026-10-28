@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import { Image } from "astro:assets";
+
+interface Props {
+  entry: CollectionEntry<"logs">;
+}
+
+const { entry } = Astro.props;
+const { title, date, images, tags } = entry.data;
+const { Content } = await render(entry);
+
+const dateLabel = date.toLocaleDateString("ja-JP", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  weekday: "short",
+  timeZone: "Asia/Tokyo",
+});
+const isoDate = date.toISOString().slice(0, 10);
+---
+
+<article class="log-entry fade-in" id={entry.id}>
+  <header class="log-head">
+    <time class="log-date" datetime={isoDate}>{dateLabel}</time>
+    <h3><a href={`#${entry.id}`}>{title}</a></h3>
+    {
+      tags.length > 0 && (
+        <ul class="log-tags">
+          {tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+      )
+    }
+  </header>
+  <div class="log-body">
+    <Content />
+  </div>
+  {
+    images.length > 0 && (
+      <div class:list={["log-images", { "log-images--single": images.length === 1 }]}>
+        {images.map((img) => (
+          <figure>
+            <Image src={img.src} alt={img.alt} width={images.length === 1 ? 1200 : 720} />
+          </figure>
+        ))}
+      </div>
+    )
+  }
+</article>

@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
+import avatar from "../assets/profile/naparan.png";
 ---
 
 <Base title="プロフィール">
@@ -8,6 +10,10 @@ import Base from "../layouts/Base.astro";
     <p class="section-subtitle fade-in">自己紹介</p>
 
     <div class="profile-section fade-in">
+      <div class="profile-avatar">
+        <Image src={avatar} alt="なぱらんのイラスト。ピンクの髪にヘッドホンを着け、クマのぬいぐるみを抱えてピースしている" widths={[240, 480]} sizes="240px" />
+      </div>
+
       <!-- 名前 -->
       <div class="profile-item">
         <div class="profile-label">

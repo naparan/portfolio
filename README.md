@@ -24,6 +24,15 @@
 - 「動画」欄に 2 本以上入れると、横に並べて同時再生する比較表示になる。
 - 「下書き」にチェックを入れるとサイトには出ない。
 
+### 活動記録を書く
+
+Pages CMS の「活動記録」→「Add an entry」で、タイトル・日付・本文を書き、画像を 1〜2 枚添えて保存する。
+1 枚なら横いっぱい、2 枚なら横に並べて表示される。
+
+GitHub から直接書く場合は、`src/content/logs/_template.md` をコピーして
+`src/content/logs/2026-10-28-内容.md` のような名前で保存し、画像は `src/assets/logs/` に置く。
+`_` で始まるファイルはサイトに出ない。
+
 ### GitHub から直接
 
 github.com（スマホなら GitHub アプリ）で `src/content/works/` に Markdown を追加してもよい。
@@ -57,11 +66,13 @@ npm run build    # dist/ に出力
 | パス | 中身 |
 | --- | --- |
 | `src/content/works/` | 作品 1 件 = Markdown 1 ファイル |
+| `src/content/logs/` | 活動記録 1 件 = Markdown 1 ファイル（`_template.md` がひな形） |
+| `src/assets/logs/` | 活動記録の画像 |
 | `src/content.config.ts` | 作品の項目定義 |
 | `.pages.yml` | Pages CMS の入力欄の定義（`content.config.ts` と揃える） |
 | `src/assets/works/` | 作品の画像 |
 | `public/media/works/` | 作品の動画 |
-| `src/pages/` | トップ・プロフィール・作品一覧 |
+| `src/pages/` | トップ・プロフィール・作品一覧・活動記録 |
 | `src/styles/global.css` | スタイル |
 | `src/scripts/main.js` | メニュー、フィルター、比較動画の同期など |
 
