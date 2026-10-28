@@ -12,6 +12,12 @@ media:
     output: ../../assets/works
     extensions: [jpg, jpeg, png, webp, gif, avif]
     rename: random
+  - name: log-images
+    label: 活動記録の画像
+    input: src/assets/logs
+    output: ../../assets/logs
+    extensions: [jpg, jpeg, png, webp, gif, avif]
+    rename: random
   - name: videos
     label: 動画
     input: public/media/works
@@ -105,4 +111,55 @@ content:
         default: false
       - name: body
         label: 説明文
+        type: rich-text
+
+  - name: logs
+    label: 活動記録
+    type: collection
+    path: src/content/logs
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{hour}{minute}{second}.md"
+    exclude: [_template.md]
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: タイトル
+        type: string
+        required: true
+      - name: date
+        label: 日付
+        type: date
+        required: true
+      - name: images
+        label: 画像
+        description: 1〜2 枚がきれいに並ぶ。1 枚なら横いっぱい、2 枚なら横に並べて表示する。
+        type: object
+        list:
+          max: 2
+        fields:
+          - name: src
+            label: 画像
+            type: image
+            required: true
+            options:
+              media: log-images
+          - name: alt
+            label: 画像の説明 (alt)
+            type: string
+      - name: tags
+        label: タグ
+        type: string
+        list: true
+      - name: draft
+        label: 下書き (サイトに表示しない)
+        type: boolean
+        default: false
+      - name: body
+        label: 本文
         type: rich-text

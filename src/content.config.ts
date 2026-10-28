@@ -41,4 +41,28 @@ const works = defineCollection({
     }),
 });
 
-export const collections = { works };
+// 活動記録 1 件 = src/content/logs/ の Markdown 1 ファイル。
+// 書き方は src/content/logs/_template.md を参照（"_" で始まるファイルはサイトに出ない）。
+const logs = defineCollection({
+  loader: glob({ pattern: "**/[!_]*.md", base: "./src/content/logs" }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      date: z.coerce.date(),
+      // 添付画像は 1〜2 枚を想定。0 枚でも 3 枚以上でも表示は崩れない。
+      images: blank(
+        z
+          .array(
+            z.object({
+              src: image(),
+              alt: blank(z.string().default("")),
+            }),
+          )
+          .default([]),
+      ),
+      tags: blank(z.array(z.string()).default([])),
+      draft: blank(z.boolean().default(false)),
+    }),
+});
+
+export const collections = { works, logs };
