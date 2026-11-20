@@ -2,8 +2,8 @@
 title: VRにおける音像定位とファントムセンス
 category: other
 date: 2026-10-27
+thumbnail: ../../assets/works/mwoz9djm-s0drumfh.jpg
 link: https://drive.google.com/file/d/1xEOvg0KFRZp_mfjcI6iOCoNP1ZUV4gxV/view
-badge: 進行中
 wide: false
 order: 4
 draft: false
