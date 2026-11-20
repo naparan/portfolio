@@ -2,7 +2,7 @@
 title: VRにおける音像定位とファントムセンス
 category: other
 date: 2026-10-27
-link: https://www.vconf.org/2026/poster-list/
+link: https://drive.google.com/file/d/1xEOvg0KFRZp_mfjcI6iOCoNP1ZUV4gxV/view
 badge: 進行中
 wide: false
 order: 4
