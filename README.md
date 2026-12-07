@@ -1,6 +1,6 @@
 # Naparan Portfolio 使い方(自分用)
 
-公開先: https://naparan.github.io/portfolio/
+公開先: https://naparan.com/
 
 ## 作品をアップロードする（PC・スマホ）
 
@@ -57,7 +57,7 @@ Node.js 22.23.4 以上（`.nvmrc` は 24）が必要。
 
 ```sh
 npm install
-npm run dev      # http://localhost:4321/portfolio/
+npm run dev      # http://localhost:4321/
 npm run build    # dist/ に出力
 ```
 

@@ -26,11 +26,9 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # 独自ドメインに移したら下の 2 行を書き換える:
-          #   SITE_URL: https://example.com
-          #   BASE_PATH: /
-          SITE_URL: https://naparan.github.io
-          BASE_PATH: /portfolio
+          # 独自ドメイン naparan.com で公開する
+          SITE_URL: https://naparan.com
+          BASE_PATH: /
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
