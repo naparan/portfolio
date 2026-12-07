@@ -7,5 +7,4 @@ import { defineConfig } from "astro/config";
 // BASE_PATH=/ を渡すだけでよい。
 export default defineConfig({
   site: process.env.SITE_URL ?? "https://naparan.com",
-  base: process.env.BASE_PATH ?? "/",
 });
