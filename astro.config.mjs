@@ -1,10 +1,9 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 
-// 公開先は環境変数で切り替える。未指定なら GitHub Pages のプロジェクトページ
-// (https://naparan.github.io/portfolio/) 向けになる。
-// 独自ドメインに移したら、デプロイ workflow で SITE_URL=https://<domain>、
-// BASE_PATH=/ を渡すだけでよい。
+// 公開先: https://naparan.com/（独自ドメインなので base は "/"）。
+// デプロイ workflow の SITE_URL / BASE_PATH で上書きできる。
 export default defineConfig({
   site: process.env.SITE_URL ?? "https://naparan.com",
+  base: process.env.BASE_PATH ?? "/",
 });
