@@ -6,6 +6,6 @@ import { defineConfig } from "astro/config";
 // 独自ドメインに移したら、デプロイ workflow で SITE_URL=https://<domain>、
 // BASE_PATH=/ を渡すだけでよい。
 export default defineConfig({
-  site: process.env.SITE_URL ?? "naparan.com",
+  site: process.env.SITE_URL ?? "https://naparan.com",
   base: process.env.BASE_PATH ?? "/",
 });
